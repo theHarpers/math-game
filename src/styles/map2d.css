@@ -567,14 +567,8 @@
       place-items: end center;
       transition: transform .3s ease;
     }
-    .park-pet-actor .pet.cat-png {
-      width: 110px;
-      height: 110px;
-    }
-    .park-pet-actor .pet.dog-png {
-      width: 110px;
-      height: 110px;
-    }
+    .park-pet-actor .pet.cat-png,
+    .park-pet-actor .pet.dog-png,
     .park-pet-actor .pet.rabbit-png {
       width: 110px;
       height: 110px;

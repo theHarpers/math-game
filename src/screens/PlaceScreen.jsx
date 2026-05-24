@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
+import { useTimedAction } from "../hooks/useTimedAction.js";
 import Pet from "../components/Pet.jsx";
 import ShopClerkSvg from "../components/ShopClerkSvg.jsx";
 import { petNames, playItems, shopItems, toyItems } from "../data/town.js";
@@ -34,20 +35,35 @@ export default function PlaceScreen({ player, onBuyFood, onBuyToy, onBuyPlayItem
   return null;
 }
 
-function FoodStoreScene({ player, onBuyFood, onMove, onShowBag }) {
+/** Shared shell for store/work/center scenes: page wrapper + header + stage area. */
+function PlaceShell({ pageClass, stageClass, title, subtitle, statusPill, children }) {
   return (
     <section className="screen active">
-      <div className="store-page food-store-page">
+      <div className={`store-page ${pageClass}`}>
         <div className="scene-header">
           <div>
-            <h2 className="section-title">食品店</h2>
-            <p className="muted">售货员已经把今天的新鲜食物摆好了。</p>
+            <h2 className="section-title">{title}</h2>
+            <p className="muted">{subtitle}</p>
           </div>
-          <div className="street-status">
-            <span className="pill">🪙 <strong>{player.coins}</strong> 金币</span>
-          </div>
+          {statusPill}
         </div>
-        <div className="store-stage food-store-stage">
+        <div className={`store-stage ${stageClass}`}>
+          {children}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FoodStoreScene({ player, onBuyFood, onMove, onShowBag }) {
+  return (
+    <PlaceShell
+      pageClass="food-store-page"
+      stageClass="food-store-stage"
+      title="食品店"
+      subtitle="售货员已经把今天的新鲜食物摆好了。"
+      statusPill={<span className="pill">🪙 <strong>{player.coins}</strong> 金币</span>}
+    >
           <span className="store-wall shelf top">
             <StoreShelfFood name="apple.png" />
             <StoreShelfFood name="bread.png" />
@@ -80,9 +96,7 @@ function FoodStoreScene({ player, onBuyFood, onMove, onShowBag }) {
               ))}
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+    </PlaceShell>
   );
 }
 
@@ -114,16 +128,13 @@ function WorkStationScene({ player, onWork, onMove }) {
   ];
 
   return (
-    <section className="screen active">
-      <div className="store-page work-page">
-        <div className="scene-header">
-          <div>
-            <h2 className="section-title">打工站</h2>
-            <p className="muted">选择一个小镇工作，完成数学任务后获得金币。</p>
-          </div>
-          <span className="pill">🪙 <strong>{player.coins}</strong> 金币</span>
-        </div>
-        <div className="store-stage work-stage">
+    <PlaceShell
+      pageClass="work-page"
+      stageClass="work-stage"
+      title="打工站"
+      subtitle="选择一个小镇工作，完成数学任务后获得金币。"
+      statusPill={<span className="pill">🪙 <strong>{player.coins}</strong> 金币</span>}
+    >
           <SceneExitDoor onMove={onMove} />
           <ShopClerkSvg variant="work" />
           <span className="work-mail-wall">
@@ -151,24 +162,19 @@ function WorkStationScene({ player, onWork, onMove }) {
               ))}
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+    </PlaceShell>
   );
 }
 
 function ToyStoreScene({ player, onBuyPlayItem, onBuyToy, onMove }) {
   return (
-    <section className="screen active">
-      <div className="store-page toy-page">
-        <div className="scene-header">
-          <div>
-            <h2 className="section-title">玩具店</h2>
-            <p className="muted">玩耍道具会在公园使用，装饰可以放进小屋玩具箱。</p>
-          </div>
-          <span className="pill">🪙 <strong>{player.coins}</strong> 金币</span>
-        </div>
-        <div className="store-stage toy-stage">
+    <PlaceShell
+      pageClass="toy-page"
+      stageClass="toy-stage"
+      title="玩具店"
+      subtitle="玩耍道具会在公园使用，装饰可以放进小屋玩具箱。"
+      statusPill={<span className="pill">🪙 <strong>{player.coins}</strong> 金币</span>}
+    >
           <SceneExitDoor onMove={onMove} />
           <ShopClerkSvg variant="toy" />
           <span className="toy-display">
@@ -207,24 +213,19 @@ function ToyStoreScene({ player, onBuyPlayItem, onBuyToy, onMove }) {
               })}
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+    </PlaceShell>
   );
 }
 
 function PetCenterScene({ player, onUnlockPet, onSwitchPet, onMove, onShowDex }) {
   return (
-    <section className="screen active">
-      <div className="store-page center-page">
-        <div className="scene-header">
-          <div>
-            <h2 className="section-title">宠物中心</h2>
-            <p className="muted">认识新宠物，或切换已经加入小镇的伙伴。</p>
-          </div>
-          <span className="pill">亲密度 <strong>{player.bond}</strong></span>
-        </div>
-        <div className="store-stage center-stage">
+    <PlaceShell
+      pageClass="center-page"
+      stageClass="center-stage"
+      title="宠物中心"
+      subtitle="认识新宠物，或切换已经加入小镇的伙伴。"
+      statusPill={<span className="pill">亲密度 <strong>{player.bond}</strong></span>}
+    >
           <SceneExitDoor onMove={onMove} />
           <ShopClerkSvg variant="center" />
           <span className="center-incubator">
@@ -254,22 +255,17 @@ function PetCenterScene({ player, onUnlockPet, onSwitchPet, onMove, onShowDex })
               })}
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+    </PlaceShell>
   );
 }
 
 function ParkScene({ player, onPlayToy, onChallenge, onWork, onMove, onShowBag }) {
   const toyCount = playItems.reduce((sum, item) => sum + (player.toys?.[item.id] || 0), 0);
-  const [playing, setPlaying] = useState(false);
-  const playTimer = useRef(null);
+  const [playing, triggerPlay] = useTimedAction(2200);
 
   function handlePlayToy() {
-    window.clearTimeout(playTimer.current);
-    setPlaying(true);
+    triggerPlay();
     onPlayToy();
-    playTimer.current = window.setTimeout(() => setPlaying(false), 2200);
   }
 
   return (

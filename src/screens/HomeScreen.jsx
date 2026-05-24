@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTimedAction } from "../hooks/useTimedAction.js";
 import RoomScene from "../components/RoomScene.jsx";
 import StatBar from "../components/StatBar.jsx";
 import { inventoryFoodCount } from "../game/rules.js";
@@ -7,21 +8,13 @@ import { petNames } from "../data/town.js";
 export default function HomeScreen({ player, onMove, onFeed, onClean, onShowToys, onShowTravel }) {
   const name = petNames[player.petType];
   const mood = petMood(player);
-  const [petting, setPetting] = useState(false);
+  const [petting, touchPet] = useTimedAction(1400);
   const [petAction, setPetAction] = useState(null);
-  const petTimer = useRef(null);
   const feedTimer = useRef(null);
 
   useEffect(() => () => {
-    window.clearTimeout(petTimer.current);
     window.clearTimeout(feedTimer.current);
   }, []);
-
-  function touchPet() {
-    window.clearTimeout(petTimer.current);
-    setPetting(true);
-    petTimer.current = window.setTimeout(() => setPetting(false), 1400);
-  }
 
   function feedPetFromRoom() {
     window.clearTimeout(feedTimer.current);

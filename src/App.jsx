@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 import FeedbackModal from "./components/FeedbackModal.jsx";
 import Header from "./components/Header.jsx";
 import InventoryModal from "./components/InventoryModal.jsx";
@@ -44,10 +44,15 @@ function GameApp({ initialStore }) {
   const player = activePlayer(state.store);
   const players = Object.values(state.store.players);
 
+  const saveTimer = useRef(null);
   useEffect(() => {
-    saveStore(state.store).catch(() => {
-      dispatch({ type: "feedback", feedback: { type: "warn", text: "存档暂时保存失败，请确认后端服务和数据库正常。" } });
-    });
+    clearTimeout(saveTimer.current);
+    saveTimer.current = setTimeout(() => {
+      saveStore(state.store).catch(() => {
+        dispatch({ type: "feedback", feedback: { type: "warn", text: "存档暂时保存失败，请确认后端服务和数据库正常。" } });
+      });
+    }, 600);
+    return () => clearTimeout(saveTimer.current);
   }, [state.store]);
 
   function go(screen) {

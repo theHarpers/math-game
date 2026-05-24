@@ -787,14 +787,8 @@
       width: 190px;
       height: 184px;
     }
-    .town-pet-scale .pet.cat-png {
-      width: 216px;
-      height: 192px;
-    }
-    .town-pet-scale .pet.dog-png {
-      width: 216px;
-      height: 192px;
-    }
+    .town-pet-scale .pet.cat-png,
+    .town-pet-scale .pet.dog-png,
     .town-pet-scale .pet.rabbit-png {
       width: 216px;
       height: 192px;

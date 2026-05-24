@@ -2,7 +2,7 @@ import { makeDailyGoal } from "./rules.js";
 
 export function makePlayer(name, ageGroup, petType) {
   const player = {
-    id: `p${Date.now()}${Math.floor(Math.random() * 1000)}`,
+    id: `p${crypto.randomUUID()}`,
     name,
     ageGroup,
     petType,
