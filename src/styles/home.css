@@ -1,0 +1,1214 @@
+    .home-layout {
+      display: grid;
+      gap: 12px;
+    }
+    .home-hud {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.1fr) minmax(230px, .95fr) minmax(260px, 1.2fr);
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 250, 241, .94);
+      box-shadow: var(--shadow);
+    }
+    .home-hud .section-title {
+      margin-bottom: 4px;
+    }
+    .home-hud .muted {
+      margin: 0;
+      font-size: .92rem;
+    }
+
+    .room-shell {
+      position: relative;
+      display: grid;
+      gap: 8px;
+    }
+    .room-viewport {
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      overflow-x: auto;
+      overflow-y: hidden;
+      cursor: grab;
+      box-shadow: var(--shadow);
+      scroll-behavior: smooth;
+      scrollbar-color: rgba(99, 112, 122, .55) rgba(255,255,255,.5);
+      scrollbar-width: thin;
+      touch-action: pan-x;
+    }
+    .room-viewport.dragging {
+      cursor: grabbing;
+      user-select: none;
+      scroll-behavior: auto;
+    }
+    .room-viewport::-webkit-scrollbar {
+      height: 10px;
+    }
+    .room-viewport::-webkit-scrollbar-track {
+      background: rgba(255,255,255,.5);
+    }
+    .room-viewport::-webkit-scrollbar-thumb {
+      background: rgba(99, 112, 122, .48);
+      border-radius: 999px;
+      border: 2px solid rgba(255,255,255,.65);
+    }
+    .room-zones {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .room-zones button {
+      min-height: 34px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(142, 100, 64, .18);
+      color: #5b432e;
+      font-size: .86rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 14px rgba(58,44,28,.08);
+      transition: transform .12s ease, background .12s ease;
+    }
+    .room-zones button:hover {
+      transform: translateY(-1px);
+      background: #fff8dd;
+    }
+    .room-zones button span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #5aa190;
+      box-shadow: 0 0 0 3px rgba(90, 161, 144, .18);
+    }
+
+    .room-scene {
+      width: 1380px;
+      min-height: 540px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(99, 151, 171, .2) 0 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 151, 171, .15) 0 1px, transparent 1px),
+        linear-gradient(180deg, #d8eef2 0 55%, #b99168 55% 57%, #d7b06e 57% 100%);
+      background-size: 56px 56px, 56px 56px, auto;
+      box-shadow: inset 0 -84px 90px rgba(79, 55, 28, .12);
+    }
+    .room-scene::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 43%;
+      background:
+        linear-gradient(120deg, rgba(255,255,255,.22) 0 15%, transparent 15% 100%),
+        repeating-linear-gradient(90deg, rgba(117, 74, 38, .28) 0 2px, transparent 2px 74px),
+        linear-gradient(180deg, #dcae68, #c78b4e);
+      clip-path: polygon(0 24%, 100% 0, 100% 100%, 0 100%);
+      pointer-events: none;
+    }
+    .room-scene::after {
+      content: "";
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      top: 53%;
+      height: 18px;
+      background: linear-gradient(90deg, #8e6440, #b98a58, #8e6440);
+      box-shadow: 0 8px 18px rgba(73, 48, 28, .16);
+      pointer-events: none;
+    }
+    .scene-speech {
+      position: absolute;
+      left: 22px;
+      top: 18px;
+      max-width: min(380px, calc(100% - 44px));
+      padding: 12px 15px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.92);
+      line-height: 1.5;
+      color: #5b432e;
+      font-weight: 850;
+      box-shadow: 0 12px 22px rgba(58,44,28,.12);
+      z-index: 8;
+    }
+    .scene-speech::after {
+      content: "";
+      position: absolute;
+      left: 36px;
+      bottom: -10px;
+      border: 10px solid transparent;
+      border-top-color: rgba(255,255,255,.92);
+      border-bottom: 0;
+    }
+    .room-window {
+      position: absolute;
+      left: 430px;
+      top: 106px;
+      width: 142px;
+      height: 100px;
+      border: 8px solid #f6efe0;
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, transparent 47%, rgba(255,255,255,.8) 48% 52%, transparent 53%),
+        linear-gradient(180deg, transparent 48%, rgba(255,255,255,.78) 49% 53%, transparent 54%),
+        linear-gradient(180deg, #83c8e8, #e9f8ff);
+      box-shadow: 0 16px 20px rgba(68, 80, 83, .12);
+      z-index: 1;
+    }
+    .curtain {
+      position: absolute;
+      top: -12px;
+      width: 34px;
+      height: 116px;
+      background: linear-gradient(90deg, #df6d91, #f29fb6);
+      border-radius: 16px 16px 22px 22px;
+      box-shadow: inset 8px 0 0 rgba(255,255,255,.18);
+    }
+    .curtain.left { left: -28px; transform: rotate(3deg); }
+    .curtain.right { right: -28px; transform: rotate(-3deg); }
+    .sun-mark {
+      position: absolute;
+      right: 18px;
+      top: 16px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffd763;
+      box-shadow: 0 0 0 8px rgba(255,215,99,.25);
+    }
+    .room-rug {
+      position: absolute;
+      left: 560px;
+      bottom: 42px;
+      width: 470px;
+      height: 116px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background:
+        radial-gradient(ellipse at center, rgba(255,255,255,.38) 0 18%, transparent 19%),
+        repeating-radial-gradient(ellipse at center, #e77d7a 0 14px, #f2c370 15px 28px, #5aa190 29px 42px);
+      opacity: .82;
+      z-index: 2;
+    }
+    .room-object {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      color: inherit;
+      z-index: 6;
+      transition: transform .16s ease, filter .16s ease;
+    }
+    .room-object:focus-visible {
+      outline: 3px solid rgba(51, 120, 194, .45);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+    .room-object:hover {
+      filter: drop-shadow(0 12px 12px rgba(65, 43, 24, .18));
+    }
+    .room-object::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 50%;
+      bottom: 100%;
+      transform: translate(-50%, -6px);
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.94);
+      color: var(--ink);
+      font-size: .78rem;
+      font-weight: 900;
+      white-space: nowrap;
+      opacity: 0;
+      box-shadow: 0 8px 16px rgba(58,44,28,.13);
+      pointer-events: none;
+      transition: opacity .12s ease, transform .12s ease;
+    }
+    .room-object:hover::after,
+    .room-object.attention::after,
+    .room-object:focus-visible::after {
+      opacity: 1;
+      transform: translate(-50%, -11px);
+    }
+    .room-object.attention {
+      animation: room-attention 1.7s ease-in-out infinite;
+    }
+    .doorway {
+      left: 930px;
+      top: 122px;
+      width: 124px;
+      height: 220px;
+      z-index: 4;
+    }
+    .doorway:hover { transform: translateX(-2px); }
+    .door-frame {
+      position: relative;
+      width: 106px;
+      height: 198px;
+      border-radius: 44px 44px 8px 8px;
+      background: #845a36;
+      box-shadow: inset 0 0 0 8px rgba(255,255,255,.16), 0 18px 22px rgba(58,44,28,.16);
+    }
+    .door-panel {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 0;
+      height: 176px;
+      border-radius: 34px 34px 5px 5px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.16), transparent 32%),
+        linear-gradient(180deg, #d19056, #a7653e);
+      border: 4px solid rgba(68, 42, 25, .2);
+    }
+    .door-panel::before {
+      content: "";
+      position: absolute;
+      left: 17px;
+      right: 17px;
+      top: 38px;
+      bottom: 50px;
+      border-radius: 18px;
+      border: 4px solid rgba(84, 48, 28, .22);
+    }
+    .door-panel::after {
+      content: "";
+      position: absolute;
+      right: 13px;
+      top: 86px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ffe17a;
+      box-shadow: 0 0 0 3px rgba(255,255,255,.18);
+    }
+    .door-mat {
+      position: absolute;
+      left: -13px;
+      right: -13px;
+      bottom: -18px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(76, 52, 34, .2);
+    }
+    .toy-corner {
+      left: 96px;
+      top: 228px;
+      width: 172px;
+      height: 166px;
+      align-items: end;
+    }
+    .toy-corner:hover { transform: translateY(-3px); }
+    .wall-shelf {
+      position: absolute;
+      left: 18px;
+      top: 0;
+      width: 118px;
+      height: 18px;
+      border-radius: 8px;
+      background: #9d7049;
+      box-shadow: 0 8px 0 rgba(87, 58, 35, .16);
+    }
+    .toy-ball {
+      position: absolute;
+      left: 13px;
+      bottom: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #fff 0 12%, #5aa190 13% 55%, #3378c2 56%);
+      border: 3px solid rgba(65, 43, 24, .18);
+    }
+    .toy-block {
+      position: absolute;
+      bottom: 15px;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 3px solid rgba(65, 43, 24, .14);
+    }
+    .toy-block.one { left: 52px; background: #f2c370; transform: rotate(-7deg); }
+    .toy-block.two { left: 82px; background: #df6d91; transform: rotate(5deg); }
+    .toy-chest {
+      position: absolute;
+      left: 8px;
+      bottom: 0;
+      width: 132px;
+      height: 76px;
+      border-radius: 14px 14px 8px 8px;
+      background: linear-gradient(180deg, #f2c370 0 38%, #be7c3d 39% 100%);
+      border: 5px solid rgba(80, 49, 28, .22);
+      box-shadow: inset 0 8px 0 rgba(255,255,255,.22), 0 16px 20px rgba(58,44,28,.14);
+    }
+    .toy-chest::before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      right: -5px;
+      top: 33px;
+      height: 6px;
+      background: rgba(82, 51, 30, .25);
+    }
+    .toy-chest span {
+      position: absolute;
+      left: 52px;
+      top: 27px;
+      width: 24px;
+      height: 22px;
+      border-radius: 6px;
+      background: #fff0a3;
+      border: 3px solid rgba(80, 49, 28, .2);
+    }
+    .wash-corner {
+      left: 1148px;
+      bottom: 60px;
+      width: 168px;
+      height: 134px;
+      z-index: 7;
+    }
+    .wash-corner:hover { transform: translateY(-3px); }
+    .tile-backsplash {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 34px;
+      height: 82px;
+      border-radius: 10px 10px 0 0;
+      background:
+        linear-gradient(90deg, rgba(70, 135, 150, .16) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(70, 135, 150, .16) 1px, transparent 1px),
+        #dff6f5;
+      background-size: 24px 24px;
+      border: 3px solid rgba(70, 135, 150, .16);
+    }
+    .wash-tub-shape {
+      position: absolute;
+      left: 18px;
+      bottom: 0;
+      width: 134px;
+      height: 64px;
+      border-radius: 12px 12px 36px 36px;
+      background: linear-gradient(180deg, #eafcff 0 28%, #67bfd1 29% 100%);
+      border: 5px solid rgba(42, 104, 125, .22);
+      box-shadow: inset 0 12px 0 rgba(255,255,255,.48), 0 14px 18px rgba(45, 80, 90, .14);
+    }
+    .faucet {
+      position: absolute;
+      right: 20px;
+      top: -38px;
+      width: 28px;
+      height: 40px;
+      border: 6px solid #6ab3bf;
+      border-left: 0;
+      border-bottom: 0;
+      border-radius: 0 18px 0 0;
+    }
+    .bath-bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,.88);
+      border: 2px solid rgba(119,199,219,.34);
+      animation: bubble-float 2.2s ease-in-out infinite;
+    }
+    .bath-bubble.b1 { width: 22px; height: 22px; left: 26px; top: 7px; }
+    .bath-bubble.b2 { width: 15px; height: 15px; right: 28px; top: -2px; animation-delay: .6s; }
+    .work-desk {
+      left: 770px;
+      top: 192px;
+      width: 160px;
+      height: 156px;
+      z-index: 4;
+    }
+    .work-desk:hover { transform: translateY(-2px); }
+    .study-desk {
+      position: absolute;
+      left: 12px;
+      bottom: 0;
+      width: 138px;
+      height: 60px;
+      border-radius: 9px 9px 5px 5px;
+      background: linear-gradient(180deg, #b67a4b, #8f5e3c);
+      border: 5px solid rgba(79, 52, 33, .2);
+      box-shadow: 0 16px 18px rgba(65, 43, 24, .14);
+    }
+    .study-desk::before,
+    .study-desk::after {
+      content: "";
+      position: absolute;
+      bottom: -42px;
+      width: 13px;
+      height: 42px;
+      border-radius: 0 0 7px 7px;
+      background: #7f5030;
+    }
+    .study-desk::before { left: 19px; }
+    .study-desk::after { right: 19px; }
+    .open-book {
+      position: absolute;
+      left: 38px;
+      top: -24px;
+      width: 66px;
+      height: 38px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #f8f0db 0 48%, #e8dcc4 49% 100%);
+      border: 3px solid rgba(55, 68, 85, .16);
+      box-shadow: inset 30px 0 0 rgba(51, 120, 194, .16);
+      transform: rotate(-5deg);
+    }
+    .desk-lamp {
+      position: absolute;
+      left: 24px;
+      bottom: 54px;
+      width: 42px;
+      height: 58px;
+      border-bottom: 7px solid #4c6e75;
+    }
+    .desk-lamp::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      bottom: 7px;
+      width: 8px;
+      height: 44px;
+      background: #5b8188;
+      transform: rotate(20deg);
+      transform-origin: bottom;
+    }
+    .desk-lamp::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 0;
+      width: 38px;
+      height: 25px;
+      border-radius: 16px 16px 7px 7px;
+      background: #f2c370;
+      transform: rotate(10deg);
+      box-shadow: 0 0 18px rgba(242,195,112,.35);
+    }
+    .food-nook {
+      left: 682px;
+      bottom: 56px;
+      width: 142px;
+      height: 98px;
+      z-index: 7;
+    }
+    .food-nook:hover { transform: translateY(-3px); }
+    .food-mat {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 0;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(67, 165, 161, .22);
+      border: 3px solid rgba(67, 165, 161, .22);
+    }
+    .food-stand {
+      position: absolute;
+      left: 29px;
+      bottom: 19px;
+      width: 84px;
+      height: 42px;
+      border-radius: 8px 8px 26px 26px;
+      background: #8b6241;
+      box-shadow: 0 12px 13px rgba(65,43,24,.14);
+    }
+    .food-bowl-shape {
+      position: absolute;
+      left: -5px;
+      top: -10px;
+      width: 94px;
+      height: 44px;
+      border-radius: 14px 14px 34px 34px;
+      background: linear-gradient(180deg, #fff4d9 0 31%, #df6d91 32% 100%);
+      border: 5px solid rgba(91, 60, 44, .22);
+      box-shadow: inset 0 8px 0 rgba(255,255,255,.35);
+    }
+    .food-bowl-shape::before {
+      content: "";
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 8px;
+      height: 10px;
+      border-radius: 999px;
+      background: #8b5e3d;
+      box-shadow: 17px 1px 0 #8b5e3d, -13px 1px 0 #8b5e3d;
+    }
+    .pet-bed {
+      position: absolute;
+      left: 330px;
+      bottom: 58px;
+      width: 126px;
+      height: 68px;
+      border-radius: 45px 45px 28px 28px;
+      background: linear-gradient(180deg, #63a8b8, #3378c2);
+      border: 5px solid rgba(50, 80, 92, .18);
+      box-shadow: inset 0 12px 0 rgba(255,255,255,.16), 0 16px 18px rgba(58,44,28,.12);
+      z-index: 3;
+    }
+    .pet-bed span {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 14px;
+      height: 25px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.32);
+    }
+    .pet-actor {
+      position: absolute;
+      left: 520px;
+      bottom: 82px;
+      width: 230px;
+      height: 224px;
+      transform: translateX(-50%);
+      background: transparent;
+      display: grid;
+      place-items: end center;
+      z-index: 5;
+      transition: left .9s ease-in-out, top .9s ease-in-out;
+    }
+    .scene-hungry .pet-actor { left: 618px; }
+    .scene-playful .pet-actor { left: 264px; }
+    .scene-dirty .pet-actor { left: 1104px; }
+    .pet-actor:hover .pet {
+      filter: drop-shadow(0 14px 12px rgba(65,43,24,.18));
+      animation-duration: 1.4s;
+    }
+    .pet-shadow {
+      position: absolute;
+      left: 36px;
+      right: 36px;
+      bottom: 4px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(70, 47, 27, .18);
+      filter: blur(1px);
+      transition: transform .9s ease-in-out;
+    }
+    .pet-sprite {
+      position: relative;
+      z-index: 2;
+      transform-origin: 50% 100%;
+    }
+    /* direction handled by Pet.jsx inline style on <img> — no wrapper flip needed */
+    .pet-actor.action-walk .pet-shadow {
+      animation: pet-walk-shadow .48s ease-in-out infinite;
+    }
+    .pet-thought {
+      position: absolute;
+      left: 50%;
+      top: 2px;
+      transform: translateX(-50%);
+      min-width: 74px;
+      max-width: 120px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.94);
+      color: #5b432e;
+      font-size: .82rem;
+      font-weight: 900;
+      box-shadow: 0 10px 16px rgba(58,44,28,.13);
+      opacity: .94;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .pet-thought::after {
+      content: "";
+      position: absolute;
+      left: 30px;
+      bottom: -8px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.94);
+      box-shadow: 15px 10px 0 -4px rgba(255,255,255,.94);
+    }
+    .pet {
+      position: relative;
+      width: 190px;
+      height: 184px;
+      z-index: 2;
+      animation: pet-breathe 2.4s ease-in-out infinite;
+      transform-origin: 50% 100%;
+    }
+    .pet.cat-png {
+      width: 200px;
+      height: 200px;
+      animation: pet-breathe 2.4s ease-in-out infinite;
+      transform-origin: 50% 100%;
+    }
+    .pet.cat-png img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      /* direction flip handled via inline style in Pet.jsx */
+    }
+
+    /* activity-based animations */
+    .pet.cat-png.action-walk {
+      animation: pet-breathe 1.8s ease-in-out infinite, cat-walk-bob .9s ease-in-out infinite;
+    }
+    .pet.cat-png.action-run {
+      animation: cat-run-bounce .35s ease-in-out infinite;
+    }
+    .pet.cat-png.action-eat {
+      animation: pet-breathe 1.2s ease-in-out infinite;
+    }
+    /* mood-based animations (idle activity only) */
+    .pet.cat-png.mood-happy,
+    .pet.cat-png.mood-playful {
+      animation: pet-breathe 1.6s ease-in-out infinite, cat-bounce .8s ease-in-out infinite;
+    }
+    .pet.cat-png.mood-hungry {
+      filter: saturate(.5) brightness(.9);
+      animation: pet-breathe 3.2s ease-in-out infinite;
+    }
+    .pet.cat-png.mood-dirty {
+      filter: saturate(.25) brightness(.72) sepia(.2);
+      animation: pet-breathe 3.5s ease-in-out infinite;
+    }
+    /* ── dog-png ────────────────────────────────────────── */
+    .pet.dog-png {
+      width: 200px;
+      height: 200px;
+      animation: pet-breathe 2.4s ease-in-out infinite;
+      transform-origin: 50% 100%;
+    }
+    .pet.dog-png img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .pet.dog-png.action-walk {
+      animation: pet-breathe 1.8s ease-in-out infinite, cat-walk-bob .9s ease-in-out infinite;
+    }
+    .pet.dog-png.action-run {
+      animation: cat-run-bounce .35s ease-in-out infinite;
+    }
+    .pet.dog-png.action-eat {
+      animation: pet-breathe 1.2s ease-in-out infinite;
+    }
+    .pet.dog-png.mood-happy,
+    .pet.dog-png.mood-playful {
+      animation: pet-breathe 1.6s ease-in-out infinite, cat-bounce .8s ease-in-out infinite;
+    }
+    .pet.dog-png.mood-hungry {
+      filter: saturate(.5) brightness(.9);
+      animation: pet-breathe 3.2s ease-in-out infinite;
+    }
+    .pet.dog-png.mood-dirty {
+      filter: saturate(.25) brightness(.72) sepia(.2);
+      animation: pet-breathe 3.5s ease-in-out infinite;
+    }
+    /* ── rabbit-png ─────────────────────────────────────── */
+    .pet.rabbit-png {
+      width: 200px;
+      height: 200px;
+      animation: pet-breathe 2.4s ease-in-out infinite;
+      transform-origin: 50% 100%;
+    }
+    .pet.rabbit-png img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .pet.rabbit-png.action-walk {
+      animation: pet-breathe 1.8s ease-in-out infinite, cat-walk-bob .9s ease-in-out infinite;
+    }
+    .pet.rabbit-png.action-run {
+      animation: cat-run-bounce .35s ease-in-out infinite;
+    }
+    .pet.rabbit-png.action-eat {
+      animation: pet-breathe 1.2s ease-in-out infinite;
+    }
+    .pet.rabbit-png.mood-happy,
+    .pet.rabbit-png.mood-playful {
+      animation: pet-breathe 1.6s ease-in-out infinite, cat-bounce .8s ease-in-out infinite;
+    }
+    .pet.rabbit-png.mood-hungry {
+      filter: saturate(.5) brightness(.9);
+      animation: pet-breathe 3.2s ease-in-out infinite;
+    }
+    .pet.rabbit-png.mood-dirty {
+      filter: saturate(.25) brightness(.72) sepia(.2);
+      animation: pet-breathe 3.5s ease-in-out infinite;
+    }
+    .cat-tail {
+      transform-origin: 34px 172px;
+    }
+    .mood-happy .cat-tail,
+    .mood-playful .cat-tail {
+      animation: cat-wag .45s ease-in-out infinite;
+    }
+    .pet .body {
+      position: absolute;
+      left: 29px;
+      top: 62px;
+      width: 132px;
+      height: 104px;
+      border-radius: 48% 48% 42% 42%;
+      background:
+        radial-gradient(circle at 36% 25%, rgba(255,255,255,.24) 0 17%, transparent 18%),
+        var(--pet-main, #f2a15c);
+      border: 5px solid rgba(74,45,31,.3);
+      box-shadow: inset -10px -14px 0 rgba(70, 39, 24, .08);
+    }
+    .pet .head {
+      position: absolute;
+      left: 31px;
+      top: 19px;
+      width: 128px;
+      height: 98px;
+      border-radius: 50% 50% 46% 46%;
+      background:
+        radial-gradient(circle at 35% 28%, rgba(255,255,255,.25) 0 16%, transparent 17%),
+        var(--pet-main, #f2a15c);
+      border: 5px solid rgba(74,45,31,.3);
+      box-shadow: inset -8px -10px 0 rgba(70, 39, 24, .08);
+      z-index: 3;
+    }
+    .pet .ear {
+      position: absolute;
+      width: 43px;
+      height: 60px;
+      top: 4px;
+      background: var(--pet-main, #f2a15c);
+      border: 5px solid rgba(74,45,31,.3);
+      z-index: 1;
+      overflow: hidden;
+    }
+    .pet .ear span {
+      position: absolute;
+      inset: 12px 9px 8px;
+      border-radius: inherit;
+      background: rgba(255, 203, 188, .72);
+    }
+    .pet .ear.left { left: 24px; border-radius: 70% 20% 45% 35%; transform: rotate(-24deg); }
+    .pet .ear.right { right: 24px; border-radius: 20% 70% 35% 45%; transform: rotate(24deg); }
+    .pet .eye {
+      position: absolute;
+      top: 58px;
+      width: 12px;
+      height: 16px;
+      border-radius: 50%;
+      background: #2e2b27;
+      z-index: 5;
+      animation: pet-blink 4.8s infinite;
+      box-shadow: inset 3px 3px 0 rgba(255,255,255,.36);
+    }
+    .pet .eye.left { left: 70px; }
+    .pet .eye.right { right: 70px; }
+    .pet .cheek {
+      position: absolute;
+      top: 76px;
+      width: 18px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(223, 109, 145, .25);
+      z-index: 5;
+    }
+    .pet .cheek.left { left: 56px; }
+    .pet .cheek.right { right: 56px; }
+    .pet .muzzle {
+      position: absolute;
+      left: 73px;
+      top: 76px;
+      width: 44px;
+      height: 29px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.74);
+      z-index: 4;
+    }
+    .pet .nose {
+      position: absolute;
+      left: 88px;
+      top: 76px;
+      width: 14px;
+      height: 11px;
+      border-radius: 50%;
+      background: #5c3a2c;
+      z-index: 6;
+    }
+    .pet .mouth {
+      position: absolute;
+      left: 86px;
+      top: 90px;
+      width: 18px;
+      height: 10px;
+      border-bottom: 3px solid #5c3a2c;
+      border-radius: 0 0 999px 999px;
+      z-index: 6;
+    }
+    .pet .tail {
+      position: absolute;
+      right: 4px;
+      top: 94px;
+      width: 52px;
+      height: 21px;
+      border-radius: 999px;
+      background: var(--pet-accent, #ffd09b);
+      border: 5px solid rgba(74,45,31,.22);
+      transform-origin: left center;
+      animation: tail-wag 1.6s ease-in-out infinite;
+    }
+    .pet .paw {
+      position: absolute;
+      top: 148px;
+      width: 38px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--pet-main, #f2a15c);
+      border: 4px solid rgba(74,45,31,.24);
+      z-index: 4;
+    }
+    .pet .paw.left { left: 48px; }
+    .pet .paw.right { right: 48px; }
+    .pet .dirt {
+      position: absolute;
+      display: none;
+      width: 12px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(92, 81, 64, .36);
+      z-index: 7;
+    }
+    .pet .d1 { left: 55px; top: 46px; transform: rotate(-18deg); }
+    .pet .d2 { right: 54px; top: 114px; transform: rotate(22deg); }
+    .pet .d3 { left: 85px; top: 134px; transform: rotate(12deg); }
+    .pet.cat { --pet-main: #f2a15c; --pet-accent: #ffd09b; }
+    .pet.dog { --pet-main: #b9825b; --pet-accent: #7b4d32; }
+    .pet.dog .ear { height: 70px; top: 14px; border-radius: 45% 45% 60% 60%; }
+    .pet.rabbit { --pet-main: #f2f0e9; --pet-accent: #f0b7c7; }
+    .pet.rabbit .ear { height: 88px; top: -34px; border-radius: 50% 50% 30% 30%; }
+    .pet.rabbit .ear span { background: rgba(240, 183, 199, .75); }
+    .pet.mood-hungry {
+      animation: pet-hungry 2.5s ease-in-out infinite;
+    }
+    .pet.mood-playful {
+      animation: pet-hop 1.15s ease-in-out infinite;
+    }
+    .pet.mood-happy {
+      animation: pet-happy 1.05s ease-in-out infinite;
+    }
+    .pet.mood-dirty .dirt {
+      display: block;
+    }
+    .pet.mood-dirty .eye {
+      height: 9px;
+      top: 63px;
+      border-radius: 999px;
+    }
+    .pet.mood-dirty .mouth {
+      top: 94px;
+      border-bottom: 0;
+      border-top: 3px solid #5c3a2c;
+      border-radius: 999px 999px 0 0;
+    }
+    .pet-actor.action-walk .pet:not(.cat-sprite) {
+      animation: pet-walk .48s ease-in-out infinite;
+    }
+    .pet-actor.action-walk .pet:not(.cat-sprite) .paw.left {
+      animation: pet-step-left .48s ease-in-out infinite;
+    }
+    .pet-actor.action-walk .pet:not(.cat-sprite) .paw.right {
+      animation: pet-step-right .48s ease-in-out infinite;
+    }
+    .pet-actor.action-eat .pet:not(.cat-sprite) {
+      animation: pet-eat-body .62s ease-in-out infinite;
+    }
+    .pet-actor.action-eat .pet:not(.cat-sprite) .head,
+    .pet-actor.action-eat .pet:not(.cat-sprite) .muzzle,
+    .pet-actor.action-eat .pet:not(.cat-sprite) .nose,
+    .pet-actor.action-eat .pet:not(.cat-sprite) .mouth,
+    .pet-actor.action-eat .pet:not(.cat-sprite) .eye,
+    .pet-actor.action-eat .pet:not(.cat-sprite) .cheek {
+      animation: pet-eat-head .62s ease-in-out infinite;
+    }
+    .pet-actor.action-eat .pet:not(.cat-sprite) .mouth {
+      height: 8px;
+      border-bottom-width: 4px;
+    }
+    .accessory {
+      position: absolute;
+      z-index: 8;
+      display: none;
+    }
+    .accessory.hat {
+      display: block;
+      left: 63px;
+      top: -2px;
+      width: 64px;
+      height: 34px;
+      border-radius: 10px 10px 4px 4px;
+      background: #3f64a8;
+      border-bottom: 9px solid #f5d36a;
+      box-shadow: 0 5px 0 rgba(50, 45, 35, .12);
+    }
+    .accessory.bow {
+      display: block;
+      left: 62px;
+      top: 14px;
+      width: 66px;
+      height: 32px;
+    }
+    .accessory.bow::before, .accessory.bow::after {
+      content: "";
+      position: absolute;
+      width: 31px;
+      height: 29px;
+      border-radius: 50% 8px 50% 8px;
+      background: var(--pink);
+      border: 3px solid rgba(115, 48, 77, .12);
+    }
+    .accessory.bow::after { right: 0; transform: scaleX(-1); }
+    .accessory.scarf {
+      display: block;
+      left: 55px;
+      top: 105px;
+      width: 78px;
+      height: 17px;
+      border-radius: 999px;
+      background: #43a5a1;
+      box-shadow: 30px 9px 0 -3px #43a5a1;
+    }
+    .cat-sprite .accessory.hat {
+      left: 77px;
+      top: 40px;
+      width: 70px;
+      height: 30px;
+      border-radius: 10px 10px 4px 4px;
+    }
+    .cat-sprite .accessory.bow {
+      left: 78px;
+      top: 27px;
+      width: 66px;
+      height: 32px;
+    }
+    .cat-sprite .accessory.scarf {
+      left: 75px;
+      top: 122px;
+      width: 76px;
+    }
+
+@keyframes pet-breathe {
+  0%, 100% { translate: 0 0; scale: 1; }
+  50% { translate: 0 -5px; scale: 1.015; }
+}
+
+@keyframes cat-tail-sway {
+  0%, 100% { rotate: -6deg; }
+  50% { rotate: 8deg; }
+}
+@keyframes cat-bounce {
+  0%, 100% { translate: 0 0; scale: 1; }
+  50% { translate: 0 -6px; scale: 1.03; }
+}
+@keyframes cat-walk-bob {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  25% { translate: 0 -3px; rotate: .8deg; }
+  75% { translate: 0 -3px; rotate: -.8deg; }
+}
+@keyframes cat-run-bounce {
+  0%, 100% { translate: 0 0; scale: 1; }
+  30% { translate: 0 -9px; scale: 1.04; }
+  60% { translate: 0 -4px; scale: .97; }
+}
+@keyframes cat-wag {
+  0%, 100% { rotate: -12deg; }
+  25% { rotate: 14deg; }
+  50% { rotate: -8deg; }
+  75% { rotate: 16deg; }
+}
+@keyframes pet-idle-look {
+  0%, 100% { translate: 0 0; }
+  30% { translate: -3px 0; }
+  70% { translate: 3px 0; }
+}
+
+@keyframes pet-hungry {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  45% { transform: translateY(3px) rotate(-2deg); }
+  70% { transform: translateY(0) rotate(2deg); }
+}
+
+@keyframes pet-hop {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  45% { transform: translateY(-13px) rotate(2deg); }
+  70% { transform: translateY(0) rotate(1deg); }
+}
+
+@keyframes pet-happy {
+  0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+  35% { transform: translateY(-10px) rotate(-5deg) scale(1.03); }
+  70% { transform: translateY(-4px) rotate(5deg) scale(1.02); }
+}
+
+@keyframes pet-walk {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+}
+
+@keyframes pet-walk-shadow {
+  0%, 100% { transform: scaleX(1); opacity: .72; }
+  50% { transform: scaleX(.88); opacity: .54; }
+}
+
+@keyframes pet-step-left {
+  0%, 100% { transform: translateX(-3px); }
+  50% { transform: translateX(6px); }
+}
+
+@keyframes pet-step-right {
+  0%, 100% { transform: translateX(6px); }
+  50% { transform: translateX(-3px); }
+}
+
+@keyframes pet-eat-body {
+  0%, 100% { transform: translateY(2px) scaleY(.98); }
+  50% { transform: translateY(8px) scaleY(.96); }
+}
+
+@keyframes pet-eat-head {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 9px; }
+}
+
+@keyframes tail-wag {
+  0%, 100% { transform: rotate(22deg); }
+  50% { transform: rotate(39deg); }
+}
+
+@keyframes pet-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(.12); }
+}
+
+@keyframes bubble-float {
+  0%, 100% { transform: translateY(0) scale(1); opacity: .72; }
+  50% { transform: translateY(-8px) scale(1.08); opacity: 1; }
+}
+
+@keyframes room-attention {
+  0%, 100% { filter: drop-shadow(0 8px 8px rgba(229, 170, 45, .22)); }
+  50% { filter: drop-shadow(0 16px 16px rgba(229, 170, 45, .42)); }
+}
+
+@keyframes toy-bounce {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  45% { transform: translateY(-18px) rotate(18deg); }
+  70% { transform: translateY(0) rotate(34deg); }
+}
+
+@keyframes footprint-glow {
+  0%, 100% { opacity: .38; translate: 0 0; scale: .92; }
+  50% { opacity: 1; translate: 0 -3px; scale: 1.04; }
+}
+
+@keyframes kite-sway {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -8px; rotate: 8deg; }
+}
+
+@keyframes fountain-splash {
+  0%, 100% { opacity: .62; transform: translateY(4px) scaleY(.88); }
+  50% { opacity: 1; transform: translateY(-4px) scaleY(1.08); }
+}
+
+.actions-list {
+  display: grid;
+  gap: 10px;
+}
+.goal-card {
+  padding: 13px;
+  border: 1px solid rgba(59, 155, 105, .32);
+  border-radius: 8px;
+  background: #edf8f1;
+  margin: 12px 0;
+}
+.goal-card.done {
+  border-color: rgba(229, 170, 45, .42);
+  background: #fff6dd;
+}
+.goal-card strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 1.02rem;
+}
+.goal-card span {
+  display: block;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: .92rem;
+}
+.action-card {
+      width: 100%;
+      min-height: 76px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: center;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fffdf8;
+    }
+    .action-card .icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #f2eadb;
+      font-size: 1.55rem;
+    }
+    .action-card strong { display: block; font-size: 1rem; }
+    .action-card span { display: block; margin-top: 4px; color: var(--muted); line-height: 1.35; font-size: .9rem; }
+
+    .meters { display: grid; gap: 9px; margin-top: 12px; }
+    .meter-row {
+      display: grid;
+      grid-template-columns: 52px 1fr 34px;
+      gap: 8px;
+      align-items: center;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .meter {
+      height: 11px;
+      border-radius: 999px;
+      background: #e9dfcf;
+      overflow: hidden;
+    }
+    .meter span {
+      display: block;
+      width: 50%;
+      height: 100%;
+      background: var(--green);
+      border-radius: inherit;
+    }
+
+    .room-guide {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: .92rem;
+    }

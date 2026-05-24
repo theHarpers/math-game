@@ -1,0 +1,89 @@
+    .place-shell {
+      display: grid;
+      gap: 14px;
+    }
+    .shop-subtitle {
+      margin: 6px 0 0;
+      color: #5b432e;
+      font-size: .98rem;
+    }
+    .item-list { display: grid; gap: 10px; }
+    .item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fffdf8;
+    }
+    .item-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #f2eadb;
+      font-size: 1.45rem;
+    }
+    .item-title { font-weight: 950; }
+    .item-meta { margin-top: 3px; color: var(--muted); line-height: 1.35; font-size: .9rem; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 18px;
+      background: rgba(38,49,59,.38);
+      z-index: 10;
+    }
+    .modal.active { display: grid; }
+    .modal-card {
+      width: min(520px, 100%);
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: 0 24px 60px rgba(30, 25, 20, .28);
+      padding: 18px;
+    }
+    .modal-card h3 { margin: 0 0 10px; font-size: 1.25rem; }
+    .question-text {
+      min-height: 82px;
+      padding: 13px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      line-height: 1.55;
+      font-weight: 850;
+    }
+.answer-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 9px;
+  margin-top: 12px;
+}
+.answer-row.feedback-only {
+  grid-template-columns: 1fr;
+}
+    .answer-row input {
+      font-size: 1.25rem;
+      font-weight: 950;
+      text-align: center;
+    }
+    .feedback {
+      min-height: 42px;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #f4efe5;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .feedback.good { background: #e8f6ee; color: #236044; }
+    .feedback.warn { background: #fff2d2; color: #77531c; }
+
+    .hidden { display: none !important; }

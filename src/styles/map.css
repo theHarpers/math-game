@@ -1,0 +1,836 @@
+    .scene-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .scene-header .section-title {
+      margin-bottom: 4px;
+    }
+    .scene-header .muted {
+      margin: 0;
+    }
+    .street-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .town-page,
+    .park-page {
+      display: grid;
+      gap: 10px;
+    }
+    .town-viewport,
+    .park-viewport {
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      overflow: auto;
+      box-shadow: var(--shadow);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(99, 112, 122, .55) rgba(255,255,255,.5);
+    }
+    .town-viewport::-webkit-scrollbar,
+    .park-viewport::-webkit-scrollbar {
+      height: 10px;
+    }
+    .town-viewport::-webkit-scrollbar-track,
+    .park-viewport::-webkit-scrollbar-track {
+      background: rgba(255,255,255,.5);
+    }
+    .town-viewport::-webkit-scrollbar-thumb,
+    .park-viewport::-webkit-scrollbar-thumb {
+      background: rgba(99, 112, 122, .48);
+      border-radius: 999px;
+      border: 2px solid rgba(255,255,255,.65);
+    }
+    .town-scene {
+      position: relative;
+      width: 1980px;
+      min-height: 660px;
+      overflow: hidden;
+      cursor: crosshair;
+      background:
+        radial-gradient(circle at 84% 16%, #ffe17a 0 34px, rgba(255,225,122,.35) 35px 54px, transparent 55px),
+        linear-gradient(180deg, #aee0f1 0 46%, #86c58c 46% 59%, #b88b5d 59% 100%);
+    }
+    .town-scene::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 58%;
+      background:
+        radial-gradient(circle at 13% 20%, rgba(255,255,255,.86) 0 34px, transparent 35px),
+        radial-gradient(circle at 18% 18%, rgba(255,255,255,.72) 0 24px, transparent 25px),
+        linear-gradient(180deg, #aee0f1, #e7f8ff);
+    }
+    .town-skyline {
+      position: absolute;
+      bottom: 250px;
+      border-radius: 50% 50% 0 0;
+      background: rgba(90, 161, 144, .36);
+      z-index: 1;
+    }
+    .town-skyline.hill-one {
+      left: -70px;
+      width: 640px;
+      height: 150px;
+    }
+    .town-skyline.hill-two {
+      right: 40px;
+      width: 720px;
+      height: 180px;
+      background: rgba(59, 155, 105, .32);
+    }
+    .town-district {
+      position: absolute;
+      top: 118px;
+      bottom: 210px;
+      border-radius: 26px 26px 0 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .town-district.home-lane {
+      left: 0;
+      width: 390px;
+      background: linear-gradient(180deg, rgba(255, 244, 217, .38), rgba(255, 244, 217, .1));
+    }
+    .town-district.market-street {
+      left: 390px;
+      width: 820px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .24), rgba(255, 238, 196, .08));
+    }
+    .town-district.park-entry {
+      left: 1210px;
+      width: 440px;
+      background: linear-gradient(180deg, rgba(91, 168, 95, .25), rgba(91, 168, 95, .06));
+    }
+    .town-district.center-square {
+      left: 1650px;
+      width: 330px;
+      background: linear-gradient(180deg, rgba(168, 156, 242, .2), rgba(255, 255, 255, .08));
+    }
+    .district-label {
+      position: absolute;
+      left: 18px;
+      top: 12px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.72);
+      color: #5b432e;
+      font-size: .78rem;
+      font-weight: 950;
+      box-shadow: 0 8px 14px rgba(58,44,28,.08);
+    }
+    .home-fence {
+      position: absolute;
+      left: 16px;
+      right: 34px;
+      bottom: 4px;
+      height: 58px;
+      background:
+        repeating-linear-gradient(90deg, #fff4d9 0 13px, transparent 13px 24px),
+        linear-gradient(180deg, transparent 0 22px, #fff4d9 23px 34px, transparent 35px);
+      border-radius: 6px;
+      opacity: .82;
+    }
+    .mailbox {
+      position: absolute;
+      left: 284px;
+      bottom: 74px;
+      width: 44px;
+      height: 36px;
+      border-radius: 20px 20px 6px 6px;
+      background: #5b8188;
+      border: 4px solid rgba(58,44,28,.16);
+      box-shadow: 0 40px 0 -14px #8b6241;
+    }
+    .mailbox::after {
+      content: "";
+      position: absolute;
+      right: -10px;
+      top: 9px;
+      width: 14px;
+      height: 10px;
+      border-radius: 3px;
+      background: #df6d91;
+    }
+    .flower-pot {
+      position: absolute;
+      bottom: 20px;
+      width: 34px;
+      height: 24px;
+      border-radius: 6px 6px 12px 12px;
+      background: #b67a4b;
+    }
+    .flower-pot::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: -13px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #df6d91;
+      box-shadow: 10px -3px 0 #f2c370, 18px 1px 0 #df6d91;
+    }
+    .flower-pot.p1 { left: 36px; }
+    .flower-pot.p2 { left: 104px; scale: .85; }
+    .bunting {
+      position: absolute;
+      left: 48px;
+      right: 44px;
+      top: 32px;
+      height: 42px;
+      border-top: 4px solid rgba(91, 60, 44, .22);
+    }
+    .bunting::before {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: -2px;
+      width: 18px;
+      height: 24px;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: #df6d91;
+      box-shadow: 58px 0 0 #f2c370, 116px 0 0 #5aa190, 174px 0 0 #3378c2, 232px 0 0 #df6d91, 290px 0 0 #f2c370, 348px 0 0 #5aa190, 406px 0 0 #3378c2, 464px 0 0 #df6d91, 522px 0 0 #f2c370, 580px 0 0 #5aa190;
+    }
+    .crate {
+      position: absolute;
+      bottom: 14px;
+      width: 46px;
+      height: 38px;
+      border-radius: 6px;
+      background: #b67a4b;
+      border: 4px solid rgba(58,44,28,.14);
+      box-shadow: inset 0 13px 0 rgba(255,255,255,.12);
+    }
+    .crate.c1 { left: 66px; }
+    .crate.c2 { right: 62px; scale: .82; }
+    .park-arch {
+      position: absolute;
+      left: 68px;
+      bottom: 42px;
+      width: 210px;
+      height: 176px;
+      border: 16px solid #4f9a59;
+      border-bottom: 0;
+      border-radius: 70px 70px 0 0;
+      box-shadow: inset 0 0 0 6px rgba(255,255,255,.2);
+    }
+    .park-arch::after {
+      content: "";
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 26px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.76);
+      box-shadow: 0 8px 12px rgba(58,44,28,.08);
+    }
+    .street-kite {
+      position: absolute;
+      right: 70px;
+      top: 50px;
+      width: 58px;
+      height: 58px;
+      background: linear-gradient(135deg, #df6d91 0 50%, #f2c370 51%);
+      transform: rotate(45deg);
+      animation: kite-sway 2.6s ease-in-out infinite;
+    }
+    .street-kite::after {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: 38px;
+      width: 58px;
+      height: 48px;
+      border-left: 3px dashed rgba(91,60,44,.35);
+      border-bottom: 3px dashed rgba(91,60,44,.2);
+      transform: rotate(-45deg);
+      transform-origin: left top;
+    }
+    .small-fountain {
+      position: absolute;
+      left: 90px;
+      bottom: 52px;
+      width: 150px;
+      height: 82px;
+      border-radius: 50%;
+      background: #67bfd1;
+      border: 7px solid rgba(42, 104, 125, .18);
+      box-shadow: 0 12px 18px rgba(58,44,28,.12);
+    }
+    .small-fountain::before {
+      content: "";
+      position: absolute;
+      left: 62px;
+      top: -58px;
+      width: 24px;
+      height: 64px;
+      border-radius: 999px 999px 0 0;
+      background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(103,191,209,.55));
+      box-shadow: -20px 12px 0 -4px rgba(255,255,255,.58), 22px 14px 0 -5px rgba(255,255,255,.5);
+      animation: fountain-splash 1.8s ease-in-out infinite;
+    }
+    .town-sidewalk {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 222px;
+      height: 70px;
+      background:
+        repeating-linear-gradient(90deg, rgba(115, 91, 70, .16) 0 2px, transparent 2px 74px),
+        linear-gradient(180deg, #eadfc8, #d4c4aa);
+      border-top: 5px solid rgba(120, 92, 62, .18);
+      border-bottom: 7px solid rgba(91, 68, 46, .22);
+      z-index: 3;
+    }
+    .street-tree {
+      position: absolute;
+      bottom: 244px;
+      width: 82px;
+      height: 150px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .street-tree::before {
+      content: "";
+      position: absolute;
+      left: 34px;
+      bottom: 0;
+      width: 18px;
+      height: 80px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #8b6241, #b67a4b);
+      border: 3px solid rgba(58,44,28,.12);
+    }
+    .street-tree span {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 82px;
+      height: 82px;
+      border-radius: 46% 54% 44% 56%;
+      background: #4f9a59;
+      border: 5px solid rgba(44, 80, 48, .14);
+      box-shadow: inset -12px -13px 0 rgba(32, 82, 42, .12);
+    }
+    .street-tree span::before,
+    .street-tree span::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: #63aa68;
+    }
+    .street-tree span::before {
+      left: -18px;
+      top: 25px;
+      width: 50px;
+      height: 50px;
+    }
+    .street-tree span::after {
+      right: -15px;
+      top: 20px;
+      width: 48px;
+      height: 48px;
+    }
+    .street-tree.t1 { left: 315px; scale: .95; }
+    .street-tree.t2 { left: 990px; scale: .86; }
+    .street-tree.t3 { left: 1575px; scale: 1.02; }
+    .street-lamp {
+      position: absolute;
+      bottom: 238px;
+      width: 28px;
+      height: 138px;
+      border-radius: 999px;
+      border-left: 8px solid #4c6e75;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .street-lamp::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: -22px;
+      width: 42px;
+      height: 32px;
+      border-radius: 18px 18px 8px 8px;
+      background: #f8e6a3;
+      border: 5px solid #4c6e75;
+      box-shadow: 0 0 18px rgba(248,230,163,.45);
+    }
+    .street-lamp::after {
+      content: "";
+      position: absolute;
+      left: -18px;
+      bottom: -6px;
+      width: 42px;
+      height: 10px;
+      border-radius: 999px;
+      background: #4c6e75;
+    }
+    .street-lamp.l1 { left: 602px; }
+    .street-lamp.l2 { left: 1332px; }
+    .street-signpost {
+      position: absolute;
+      left: 1720px;
+      bottom: 252px;
+      width: 132px;
+      height: 136px;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .street-signpost::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 12px;
+      height: 104px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: #6d4930;
+    }
+    .street-signpost span {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: #fff4d9;
+      border: 3px solid rgba(91, 60, 44, .2);
+      color: #5b432e;
+      font-size: .78rem;
+      font-weight: 950;
+      box-shadow: 0 8px 12px rgba(58,44,28,.12);
+    }
+    .street-signpost span:first-child { top: 14px; transform: rotate(3deg); }
+    .street-signpost span:last-child { top: 50px; transform: rotate(-3deg); }
+    .town-crosswalk {
+      position: absolute;
+      left: 1580px;
+      bottom: 54px;
+      width: 230px;
+      height: 130px;
+      background: repeating-linear-gradient(90deg, #f7f2e7 0 20px, transparent 20px 38px);
+      transform: skewX(-18deg);
+      opacity: .88;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .town-footprints {
+      position: absolute;
+      left: 185px;
+      bottom: 178px;
+      width: 1250px;
+      height: 42px;
+      z-index: 6;
+      pointer-events: none;
+    }
+    .town-footprints.to-work { left: 240px; width: 270px; }
+    .town-footprints.to-food { left: 250px; width: 600px; }
+    .town-footprints.to-toy { left: 285px; width: 910px; }
+    .town-footprints.to-park { left: 330px; width: 1210px; }
+    .town-footprints.to-center { left: 400px; width: 1380px; }
+    .town-footprints.from-center.to-home,
+    .town-footprints.from-park.to-home,
+    .town-footprints.from-toy.to-home,
+    .town-footprints.from-food.to-home,
+    .town-footprints.from-work.to-home {
+      left: 180px;
+      width: 1580px;
+    }
+    .town-footprints span {
+      position: absolute;
+      bottom: 6px;
+      width: 15px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(229, 170, 45, .72);
+      box-shadow: 0 0 0 5px rgba(229,170,45,.16);
+      transform: rotate(24deg);
+      animation: footprint-glow 1.8s ease-in-out infinite;
+    }
+    .town-footprints span:nth-child(1) { left: 0%; animation-delay: 0s; }
+    .town-footprints span:nth-child(2) { left: 18%; bottom: 18px; transform: rotate(-18deg); animation-delay: .15s; }
+    .town-footprints span:nth-child(3) { left: 36%; animation-delay: .3s; }
+    .town-footprints span:nth-child(4) { left: 54%; bottom: 18px; transform: rotate(-18deg); animation-delay: .45s; }
+    .town-footprints span:nth-child(5) { left: 72%; animation-delay: .6s; }
+    .town-footprints span:nth-child(6) { left: 90%; bottom: 18px; transform: rotate(-18deg); animation-delay: .75s; }
+    .town-road {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 238px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.16), transparent 26%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 36px),
+        #6e6460;
+      z-index: 3;
+    }
+    .town-road::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 20px;
+      height: 18px;
+      background: rgba(255,255,255,.22);
+    }
+    .road-line {
+      position: absolute;
+      top: 118px;
+      width: 140px;
+      height: 12px;
+      border-radius: 999px;
+      background: #f8e6a3;
+      opacity: .82;
+    }
+    .road-line.one { left: 210px; }
+    .road-line.two { left: 640px; }
+    .road-line.three { left: 1080px; }
+    .road-line.four { left: 1520px; }
+    .town-stop {
+      position: absolute;
+      bottom: 212px;
+      width: 260px;
+      height: 330px;
+      background: transparent;
+      display: grid;
+      place-items: end center;
+      z-index: 4;
+      transition: transform .14s ease, filter .14s ease;
+    }
+    .town-stop:hover {
+      transform: translateY(-5px);
+      filter: drop-shadow(0 16px 14px rgba(58,44,28,.18));
+    }
+    .town-stop.home { left: 78px; bottom: 218px; }
+    .town-stop.work { left: 406px; bottom: 268px; }
+    .town-stop.food { left: 746px; bottom: 226px; }
+    .town-stop.toy { left: 1084px; bottom: 268px; }
+    .town-stop.park { left: 1418px; bottom: 216px; }
+    .town-stop.center { left: 1666px; bottom: 258px; }
+    .town-building {
+      position: relative;
+      width: 210px;
+      height: 218px;
+      border-radius: 26px 26px 10px 10px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.28), transparent 38%),
+        #fff4d9;
+      border: 7px solid rgba(80, 49, 28, .2);
+      box-shadow: inset 0 -18px 0 rgba(58,44,28,.08), 0 20px 24px rgba(58,44,28,.14);
+    }
+    .town-building::before {
+      content: "";
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: -76px;
+      height: 92px;
+      clip-path: polygon(50% 0, 100% 82%, 0 82%);
+      background: #df6d91;
+      border-radius: 8px 8px 0 0;
+    }
+    .town-stop.work .town-building { background-color: #dff6f5; }
+    .town-stop.food .town-building { background-color: #fff1be; }
+    .town-stop.toy .town-building { background-color: #ffe0ec; }
+    .town-stop.park .town-building { background-color: #dff0c2; }
+    .town-stop.center .town-building { background-color: #e6e1ff; }
+    .town-stop.home .town-building::before {
+      background: #d97963;
+    }
+    .town-stop.work .town-building::before {
+      background: #5b8188;
+      clip-path: polygon(0 18%, 100% 18%, 100% 82%, 0 82%);
+      border-radius: 10px;
+    }
+    .town-stop.food .town-building::before {
+      background: #f2c370;
+      clip-path: polygon(50% 0, 100% 82%, 0 82%);
+    }
+    .town-stop.toy .town-building::before {
+      background: #df6d91;
+      clip-path: polygon(0 18%, 100% 0, 100% 78%, 0 92%);
+    }
+    .town-stop.park .town-building {
+      border-radius: 105px 105px 12px 12px;
+      background:
+        radial-gradient(circle at 50% 46%, rgba(255,255,255,.62) 0 38px, transparent 39px),
+        #dff0c2;
+    }
+    .town-stop.park .town-building::before {
+      top: -38px;
+      left: 34px;
+      right: 34px;
+      height: 76px;
+      border-radius: 50%;
+      clip-path: none;
+      background: #4f9a59;
+    }
+    .town-stop.center .town-building {
+      border-radius: 50% 50% 14px 14px;
+    }
+    .town-stop.center .town-building::before {
+      top: -32px;
+      left: 52px;
+      right: 52px;
+      height: 64px;
+      border-radius: 50%;
+      clip-path: none;
+      background: #a89cf2;
+    }
+    .town-stop.home .town-building::after,
+    .town-stop.work .town-building::after,
+    .town-stop.food .town-building::after,
+    .town-stop.toy .town-building::after,
+    .town-stop.center .town-building::after {
+      content: "";
+      position: absolute;
+      left: 28px;
+      bottom: 20px;
+      width: 48px;
+      height: 72px;
+      border-radius: 16px 16px 5px 5px;
+      background: rgba(91, 60, 44, .22);
+      box-shadow: 92px -34px 0 -8px rgba(255,255,255,.55);
+    }
+    .town-window {
+      position: absolute;
+      top: 82px;
+      width: 38px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.58);
+      border: 3px solid rgba(91,60,44,.12);
+      box-shadow: inset 0 -8px 0 rgba(51,120,194,.16);
+    }
+    .town-window.left { left: 34px; }
+    .town-window.right { right: 34px; }
+    .town-door {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 56px;
+      height: 78px;
+      border-radius: 28px 28px 7px 7px;
+      transform: translateX(-50%);
+      background: rgba(91, 60, 44, .24);
+      border: 3px solid rgba(91, 60, 44, .12);
+    }
+    .town-prop {
+      position: absolute;
+      right: -26px;
+      bottom: 28px;
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      background: #f2c370;
+      border: 4px solid rgba(91,60,44,.14);
+      box-shadow: 0 8px 12px rgba(58,44,28,.12);
+    }
+    .town-stop.home .town-prop {
+      right: -14px;
+      width: 40px;
+      height: 66px;
+      border-radius: 999px 999px 6px 6px;
+      background: #5aa190;
+      box-shadow: 0 0 0 8px rgba(90,161,144,.16);
+    }
+    .town-stop.work .town-prop {
+      background: #fff4d9;
+      box-shadow: -64px 16px 0 -8px #b67a4b, 0 8px 12px rgba(58,44,28,.12);
+    }
+    .town-stop.work .town-prop::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      width: 20px;
+      height: 13px;
+      background: linear-gradient(135deg, transparent 0 48%, rgba(91,60,44,.28) 49% 52%, transparent 53%), #fff;
+      border: 2px solid rgba(91,60,44,.18);
+    }
+    .town-stop.food .town-prop {
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff 0 15%, #df6d91 16% 58%, #f2c370 59%);
+    }
+    .town-stop.toy .town-prop {
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff 0 12%, #5aa190 13% 55%, #3378c2 56%);
+      animation: toy-bounce 1.8s ease-in-out infinite;
+    }
+    .town-stop.park .town-prop {
+      right: -16px;
+      bottom: 62px;
+      width: 58px;
+      height: 58px;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, #df6d91 0 50%, #f2c370 51%);
+      animation: kite-sway 2.3s ease-in-out infinite;
+    }
+    .town-stop.center .town-prop {
+      border-radius: 50%;
+      background: #fff4d9;
+      box-shadow: inset 0 -10px 0 rgba(168,156,242,.25), 0 8px 12px rgba(58,44,28,.12);
+    }
+    .town-sign {
+      position: absolute;
+      left: 50%;
+      top: 42px;
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,.88);
+      border: 4px solid rgba(80, 49, 28, .14);
+      font-size: 2.2rem;
+    }
+    .town-awning {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 50px;
+      height: 26px;
+      border-radius: 0 0 12px 12px;
+      background: repeating-linear-gradient(90deg, #fff 0 18px, #5aa190 19px 36px);
+      border: 3px solid rgba(80, 49, 28, .12);
+    }
+    .town-stop.food .town-awning {
+      background: repeating-linear-gradient(90deg, #fff 0 16px, #df6d91 17px 32px);
+    }
+    .town-stop.toy .town-awning {
+      background: repeating-linear-gradient(90deg, #fff 0 16px, #f2c370 17px 32px);
+    }
+    .town-stop.work .town-awning {
+      background: repeating-linear-gradient(90deg, #fff 0 16px, #3378c2 17px 32px);
+    }
+    .town-label,
+    .town-marker {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      white-space: nowrap;
+      font-weight: 950;
+      box-shadow: 0 8px 14px rgba(58,44,28,.12);
+    }
+    .town-label {
+      bottom: -14px;
+      padding: 7px 12px;
+      background: rgba(255,255,255,.94);
+      color: #5b432e;
+      font-size: .88rem;
+    }
+    .town-marker {
+      top: 8px;
+      padding: 4px 8px;
+      background: #fff2d2;
+      color: #77531c;
+      font-size: .76rem;
+    }
+    .town-stop.current .town-building {
+      outline: 5px solid rgba(229, 170, 45, .35);
+      outline-offset: 4px;
+    }
+    .town-stop.attention .town-building {
+      animation: room-attention 1.7s ease-in-out infinite;
+      outline: 5px solid rgba(229, 170, 45, .28);
+      outline-offset: 5px;
+    }
+    .town-marker.recommend {
+      background: #e8f6ee;
+      color: #236044;
+    }
+    .town-pet {
+      position: absolute;
+      bottom: 158px;
+      width: 96px;
+      height: 94px;
+      z-index: 7;
+      transition: left .45s ease;
+      pointer-events: none;
+    }
+    .town-pet.at-home { left: 178px; }
+    .town-pet.at-work { left: 504px; }
+    .town-pet.at-food { left: 842px; }
+    .town-pet.at-toy { left: 1180px; }
+    .town-pet.at-park { left: 1528px; }
+    .town-pet.at-center { left: 1774px; }
+    .town-pet-scale {
+      position: absolute;
+      left: 0;
+      bottom: 8px;
+      width: 190px;
+      height: 184px;
+      transform: scale(.46);
+      transform-origin: left bottom;
+    }
+    .town-pet.look-left .town-pet-scale {
+      left: 88px;
+      transform: scaleX(-.46) scaleY(.46);
+    }
+    .town-pet-scale .pet {
+      width: 190px;
+      height: 184px;
+    }
+    .town-pet-scale .pet.cat-png {
+      width: 216px;
+      height: 192px;
+    }
+    .town-pet-scale .pet.dog-png {
+      width: 216px;
+      height: 192px;
+    }
+    .town-pet-scale .pet.rabbit-png {
+      width: 216px;
+      height: 192px;
+    }
+    .town-pet-shadow {
+      position: absolute;
+      left: 11px;
+      right: 10px;
+      bottom: 0;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(58,44,28,.2);
+      filter: blur(1px);
+    }
+    .town-dock,
+    .park-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .town-dock button {
+      min-height: 38px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.86);
+      border: 1px solid rgba(142, 100, 64, .18);
+      color: #5b432e;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 900;
+      box-shadow: 0 6px 14px rgba(58,44,28,.08);
+    }
+    .town-dock button:hover {
+      background: #fff8dd;
+    }
+    .town-dock button span {
+      font-size: 1.15rem;
+    }

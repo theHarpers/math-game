@@ -1,0 +1,225 @@
+    @media (max-width: 900px) {
+      .topbar, .hero-inner, .layout { grid-template-columns: 1fr; }
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .stats { justify-content: flex-start; }
+      .player-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .map-grid { min-height: auto; }
+      .home-hud { grid-template-columns: 1fr; }
+      .store-stage { min-height: 760px; }
+      .store-dialog {
+        left: 18px;
+        right: 18px;
+        top: 310px;
+        bottom: 18px;
+        width: auto;
+      }
+      .scene-panel {
+        left: 18px;
+        right: 18px;
+        top: 310px;
+        bottom: 18px;
+        width: auto;
+        overflow: auto;
+      }
+      .shop-clerk {
+        left: 142px;
+        bottom: 402px;
+        width: 190px;
+        height: 286px;
+        transform-origin: left bottom;
+      }
+      .center-stage .shop-clerk {
+        left: 150px;
+        bottom: 400px;
+        width: 180px;
+        height: 270px;
+      }
+      .store-exit-door {
+        left: 22px;
+        bottom: 454px;
+        scale: .82;
+        transform-origin: left bottom;
+      }
+      .store-wall.shelf {
+        left: 18px;
+        right: 18px;
+        gap: 20px;
+        padding-inline: 22px;
+      }
+      .work-desk-scene {
+        left: 28px;
+        right: 28px;
+        bottom: 420px;
+      }
+      .work-mail-wall,
+      .toy-display,
+      .center-incubator {
+        left: 150px;
+        top: 48px;
+        width: 470px;
+        scale: .82;
+        transform-origin: left top;
+      }
+      .food-options { grid-template-columns: 1fr; }
+      .scene-option-grid,
+      .scene-option-grid.pets {
+        grid-template-columns: 1fr;
+      }
+      .park-task-board {
+        left: 28px;
+        right: auto;
+        top: 118px;
+      }
+    }
+    @media (max-width: 560px) {
+      .app { width: min(100vw - 18px, 1120px); padding-top: 10px; }
+      .card, .hero-inner { padding: 12px; }
+      .player-grid { grid-template-columns: 1fr; }
+      .room-scene {
+        width: 1180px;
+        min-height: 460px;
+      }
+      .scene-speech {
+        left: 12px;
+        top: 12px;
+        max-width: calc(100% - 24px);
+        padding: 10px 12px;
+        font-size: .9rem;
+      }
+      .room-window {
+        left: 300px;
+        top: 94px;
+        scale: .74;
+        transform-origin: left top;
+      }
+      .doorway {
+        left: 760px;
+        top: 116px;
+        scale: .72;
+        transform-origin: left top;
+      }
+      .toy-corner {
+        left: 48px;
+        top: 218px;
+        scale: .74;
+        transform-origin: left top;
+      }
+      .work-desk {
+        left: 638px;
+        top: 202px;
+        scale: .68;
+        transform-origin: left top;
+      }
+      .food-nook {
+        left: 512px;
+        bottom: 34px;
+        scale: .74;
+        transform-origin: center bottom;
+      }
+      .wash-corner {
+        left: 966px;
+        bottom: 38px;
+        scale: .7;
+        transform-origin: left bottom;
+      }
+      .pet-bed {
+        left: 248px;
+        bottom: 38px;
+        scale: .82;
+        transform-origin: left bottom;
+      }
+      .pet-actor {
+        bottom: 54px;
+        left: 405px;
+        width: 198px;
+        height: 204px;
+        scale: .82;
+      }
+      .scene-hungry .pet-actor { left: 484px; }
+      .scene-playful .pet-actor { left: 205px; }
+      .scene-dirty .pet-actor { left: 920px; }
+      .room-rug {
+        bottom: 28px;
+        left: 432px;
+        width: 360px;
+        height: 96px;
+      }
+      .room-zones {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+      .room-zones button {
+        flex: 0 0 auto;
+      }
+      .map-grid { gap: 6px; }
+      .item, .answer-row { grid-template-columns: 1fr; }
+      .store-stage { min-height: 820px; }
+      .store-dialog {
+        padding: 14px;
+        top: 300px;
+      }
+      .scene-panel {
+        padding: 14px;
+        top: 300px;
+      }
+      .store-exit-door {
+        left: 16px;
+        bottom: 510px;
+        scale: .72;
+      }
+      .shop-clerk {
+        left: 110px;
+        bottom: 472px;
+        width: 150px;
+        height: 226px;
+      }
+      .center-stage .shop-clerk {
+        left: 104px;
+        bottom: 470px;
+        width: 142px;
+        height: 214px;
+      }
+      .work-mail-wall,
+      .toy-display,
+      .center-incubator {
+        left: 96px;
+        top: 52px;
+        width: 430px;
+        scale: .64;
+      }
+      .work-desk-scene {
+        bottom: 500px;
+      }
+      .scene-option {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .scene-art,
+      .scene-go {
+        justify-self: center;
+      }
+      .store-dialog-head {
+        display: grid;
+      }
+      .food-option {
+        grid-template-columns: 82px 1fr;
+        min-height: 128px;
+      }
+      .food-price {
+        grid-column: 1 / -1;
+      }
+      .food-art {
+        width: 88px;
+        height: 76px;
+      }
+      .food-art img {
+        width: 62px;
+        height: 62px;
+      }
+      .store-wall.shelf img {
+        width: 58px;
+        height: 58px;
+      }
+      .btn { width: 100%; }
+    }

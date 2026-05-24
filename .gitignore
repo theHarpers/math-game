@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.env
+.DS_Store
+npm-debug.log*
+playwright-report/
+test-results/
+
+# One-off utility scripts (ad-hoc analysis/cropping)
+*.cjs
+find_cats.js
+
+# Raw sprite sheet uploads (original source images)
+public/assets/game/upload/
+
+# Legacy cat PNGs in public/ (now imported from src/assets/game/ via Vite)
+public/assets/game/cat-*.png
+
+# Legacy pet assets (superseded by src/assets/game/)
+public/assets/pets/
+
+# IDE / tool config
+.agents/
+.codex/
